@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Commercial Invoice {{invoice.number}}</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 22mm;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      color: #111;
+      margin: 0;
+      padding-bottom: 22mm;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 24px;
+      letter-spacing: 0.5px;
+      margin: 0 0 18px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+    }
+
+    th,
+    td {
+      border: 1px solid #555;
+      padding: 7px 8px;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eaeaea;
+      text-align: left;
+      font-weight: bold;
+    }
+
+    .two-column th,
+    .two-column td {
+      width: 50%;
+    }
+
+    .details td {
+      width: 50%;
+      height: 22px;
+    }
+
+    .items th,
+    .items td {
+      text-align: center;
+    }
+
+    .items .description {
+      text-align: left;
+      width: 38%;
+    }
+
+    .items .item-no {
+      width: 8%;
+    }
+
+    .items .hs-code {
+      width: 14%;
+    }
+
+    .items .quantity {
+      width: 10%;
+    }
+
+    .items .money,
+    .money {
+      width: 15%;
+      text-align: right;
+    }
+
+    .totals td:first-child {
+      width: 50%;
+      font-weight: bold;
+    }
+
+    .totals td:last-child {
+      width: 50%;
+      text-align: right;
+    }
+
+    .manufacturer,
+    .declaration {
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+
+    .label {
+      font-weight: bold;
+    }
+
+    .footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      font-size: 10px;
+      line-height: 1.35;
+      text-align: center;
+      color: #333;
+      border-top: 1px solid #ddd;
+      padding-top: 6px;
+      background: #fff;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>COMMERCIAL INVOICE</h1>
+
+  <table class="two-column">
+    <tr>
+      <th>Customer</th>
+      <th>Delivery</th>
+    </tr>
+    <tr>
+      <td>
+        <span class="label">{{customer.name}}</span><br />
+        {{customer.address_line_1}}<br />
+        {{customer.address_line_2}}<br />
+        {{customer.postal_code}} {{customer.city}}<br />
+        {{customer.country}}<br />
+        Phone: {{customer.phone}}<br />
+        Email: {{customer.email}}
+      </td>
+      <td>
+        <span class="label">{{delivery.name}}</span><br />
+        {{delivery.address_line_1}}<br />
+        {{delivery.address_line_2}}<br />
+        {{delivery.postal_code}} {{delivery.city}}<br />
+        {{delivery.country}}<br />
+        Phone: {{delivery.phone}}<br />
+        Email: {{delivery.email}}
+      </td>
+    </tr>
+  </table>
+
+  <table class="details">
+    <tr>
+      <td><span class="label">Invoice Number:</span> {{invoice.number}}</td>
+      <td><span class="label">Invoice Date:</span> {{invoice.date}}</td>
+    </tr>
+    <tr>
+      <td><span class="label">Order Number:</span> {{invoice.order_number}}</td>
+      <td><span class="label">Incoterms:</span> {{shipping.incoterms}}</td>
+    </tr>
+    <tr>
+      <td><span class="label">Payment Terms:</span> {{invoice.payment_terms}}</td>
+      <td><span class="label">Country of Origin:</span> {{shipping.country_of_origin}}</td>
+    </tr>
+    <tr>
+      <td><span class="label">Shipping Method:</span> {{shipping.method}}</td>
+      <td><span class="label">Tracking / AWB / B/L:</span> {{shipping.tracking_reference}}</td>
+    </tr>
+  </table>
+
+  <table class="items">
+    <tr>
+      <th class="item-no">Item</th>
+      <th class="description">Description of Goods</th>
+      <th class="hs-code">HS Code</th>
+      <th class="quantity">Qty</th>
+      <th class="money">Unit Price</th>
+      <th class="money">Total</th>
+    </tr>
+    {{#each items}}
+    <tr>
+      <td class="item-no">{{item_number}}</td>
+      <td class="description">{{description}}</td>
+      <td class="hs-code">{{hs_code}}</td>
+      <td class="quantity">{{quantity}}</td>
+      <td class="money">{{unit_price}}</td>
+      <td class="money">{{line_total}}</td>
+    </tr>
+    {{/each}}
+  </table>
+
+  <table class="totals">
+    <tr>
+      <td>Subtotal:</td>
+      <td>{{totals.subtotal}}</td>
+    </tr>
+    <tr>
+      <td>Freight:</td>
+      <td>{{totals.freight}}</td>
+    </tr>
+    <tr>
+      <td>Total Invoice Value:</td>
+      <td>{{totals.total_invoice_value}}</td>
+    </tr>
+    <tr>
+      <td>Currency:</td>
+      <td>{{totals.currency}}</td>
+    </tr>
+  </table>
+
+  <div class="manufacturer">
+    <strong>Manufacture name and address:</strong><br />
+    {{manufacturer_name_address}}
+  </div>
+
+  <div class="declaration">
+    <strong>Declaration</strong><br />
+    We certify that the information contained in this invoice is true and correct,
+    and that the goods described above are of the stated origin.
+  </div>
+
+  <div class="footer">
+    Cappelen Dimyr AB – VAT SE559212153601 – Regementsgatan 8 – 21142 Malmö – Sweden<br />
+    Approved for F-TAX – EORI: SE55921215360 – www.cappelendimyr.com
+  </div>
+</body>
+</html>

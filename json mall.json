@@ -1,0 +1,53 @@
+{
+  "template": "commercial_invoice",
+  "template_version": "v4",
+  "customer": {
+    "name": "",
+    "address_line_1": "",
+    "address_line_2": "",
+    "postal_code": "",
+    "city": "",
+    "country": "",
+    "phone": "",
+    "email": ""
+  },
+  "delivery": {
+    "name": "",
+    "address_line_1": "",
+    "address_line_2": "",
+    "postal_code": "",
+    "city": "",
+    "country": "",
+    "phone": "",
+    "email": ""
+  },
+  "invoice": {
+    "number": "",
+    "date": "",
+    "order_number": "",
+    "payment_terms": ""
+  },
+  "shipping": {
+    "incoterms": "DAP",
+    "country_of_origin": "India",
+    "method": "",
+    "tracking_reference": ""
+  },
+  "items": [
+    {
+      "item_number": 1,
+      "description": "",
+      "hs_code": "",
+      "quantity": "",
+      "unit_price": "",
+      "line_total": ""
+    }
+  ],
+  "totals": {
+    "subtotal": "",
+    "freight": "",
+    "total_invoice_value": "",
+    "currency": ""
+  },
+  "manufacturer_name_address": ""
+}
