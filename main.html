@@ -5,185 +5,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Commercial Invoice Generator</title>
   <style>
-    :root {
-      --bg: #f6f6f3;
-      --panel: #ffffff;
-      --text: #111111;
-      --muted: #6b6b6b;
-      --border: #d8d8d2;
-      --accent: #111111;
-    }
-
+    :root { --bg: #f6f6f3; --panel: #fff; --text: #111; --muted: #6b6b6b; --border: #d8d8d2; --accent: #111; }
     * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    header {
-      padding: 24px 32px;
-      border-bottom: 1px solid var(--border);
-      background: var(--panel);
-    }
-
-    header h1 {
-      margin: 0 0 6px 0;
-      font-size: 24px;
-    }
-
-    header p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    main {
-      display: grid;
-      grid-template-columns: 420px 1fr;
-      gap: 20px;
-      padding: 20px;
-      min-height: calc(100vh - 90px);
-    }
-
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
-    }
-
-    .panel h2 {
-      margin: 0 0 12px 0;
-      font-size: 16px;
-    }
-
-    .field {
-      margin-bottom: 14px;
-    }
-
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: bold;
-      margin-bottom: 6px;
-    }
-
-    input[type="file"] {
-      width: 100%;
-      padding: 10px;
-      border: 1px dashed var(--border);
-      border-radius: 8px;
-      background: #fafafa;
-    }
-
-    textarea {
-      width: 100%;
-      min-height: 230px;
-      resize: vertical;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12px;
-      line-height: 1.45;
-    }
-
-    .button-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    button {
-      appearance: none;
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: white;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    button.secondary {
-      background: white;
-      color: var(--accent);
-    }
-
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .status {
-      min-height: 18px;
-      margin-top: 12px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .error {
-      color: #b00020;
-    }
-
-    iframe {
-      width: 100%;
-      height: calc(100vh - 155px);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: white;
-    }
-
-    .small {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    @media (max-width: 900px) {
-      main { grid-template-columns: 1fr; }
-      iframe { height: 680px; }
-    }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: var(--bg); color: var(--text); }
+    header { padding: 24px 32px; border-bottom: 1px solid var(--border); background: var(--panel); }
+    header h1 { margin: 0 0 6px 0; font-size: 24px; }
+    header p { margin: 0; color: var(--muted); font-size: 14px; }
+    main { display: grid; grid-template-columns: 420px 1fr; gap: 20px; padding: 20px; min-height: calc(100vh - 90px); }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; box-shadow: 0 8px 20px rgba(0,0,0,.04); }
+    .panel h2 { margin: 0 0 12px 0; font-size: 16px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 6px; }
+    input[type="file"] { width: 100%; padding: 10px; border: 1px dashed var(--border); border-radius: 8px; background: #fafafa; }
+    textarea { width: 100%; min-height: 230px; resize: vertical; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.45; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    button { border: 1px solid var(--accent); background: var(--accent); color: white; border-radius: 8px; padding: 10px 12px; font-size: 13px; cursor: pointer; }
+    button.secondary { background: white; color: var(--accent); }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .status { min-height: 18px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+    .error { color: #b00020; }
+    iframe { width: 100%; height: calc(100vh - 155px); border: 1px solid var(--border); border-radius: 12px; background: white; }
+    .small { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } iframe { height: 680px; } }
   </style>
 </head>
-
 <body>
   <header>
     <h1>Commercial Invoice Generator</h1>
-    <p>Upload a JSON file, render the commercial invoice HTML, then download HTML or create PDF.</p>
+    <p>Upload a JSON file, render the invoice HTML, then download HTML or create PDF.</p>
   </header>
 
   <main>
     <section class="panel">
       <h2>Input</h2>
-
       <div class="field">
         <label for="jsonFile">Upload JSON test file</label>
         <input id="jsonFile" type="file" accept=".json,application/json" />
       </div>
-
       <div class="field">
         <label for="jsonInput">JSON data</label>
         <textarea id="jsonInput" spellcheck="false"></textarea>
       </div>
-
       <div class="button-row">
         <button id="renderBtn">Render invoice</button>
         <button id="downloadHtmlBtn" class="secondary" disabled>Download HTML</button>
         <button id="printPdfBtn" class="secondary" disabled>Create PDF</button>
       </div>
-
       <div id="status" class="status"></div>
-
-      <p class="small">
-        This prototype creates PDF through the browser print dialog. For production, use the same JSON/template flow
-        and generate PDF server-side with Playwright or Puppeteer.
-      </p>
+      <p class="small">This prototype creates PDF through the browser print dialog. For production, generate PDF server-side with Playwright or Puppeteer.</p>
     </section>
 
     <section class="panel">
@@ -193,11 +62,10 @@
   </main>
 
   <script>
-    const DEFAULT_TEMPLATE = "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <title>Commercial Invoice {{invoice.number}}</title>\n  <style>\n    @page {\n      size: A4;\n      margin: 22mm;\n    }\n\n    body {\n      font-family: Arial, Helvetica, sans-serif;\n      font-size: 11px;\n      color: #111;\n      margin: 0;\n      padding-bottom: 22mm;\n    }\n\n    h1 {\n      text-align: center;\n      font-size: 24px;\n      letter-spacing: 0.5px;\n      margin: 0 0 18px 0;\n    }\n\n    table {\n      width: 100%;\n      border-collapse: collapse;\n      margin-bottom: 14px;\n    }\n\n    th,\n    td {\n      border: 1px solid #555;\n      padding: 7px 8px;\n      vertical-align: top;\n    }\n\n    th {\n      background: #eaeaea;\n      text-align: left;\n      font-weight: bold;\n    }\n\n    .two-column th,\n    .two-column td {\n      width: 50%;\n    }\n\n    .details td {\n      width: 50%;\n      height: 22px;\n    }\n\n    .items th,\n    .items td {\n      text-align: center;\n    }\n\n    .items .description {\n      text-align: left;\n      width: 38%;\n    }\n\n    .items .item-no {\n      width: 8%;\n    }\n\n    .items .hs-code {\n      width: 14%;\n    }\n\n    .items .quantity {\n      width: 10%;\n    }\n\n    .items .money,\n    .money {\n      width: 15%;\n      text-align: right;\n    }\n\n    .totals td:first-child {\n      width: 50%;\n      font-weight: bold;\n    }\n\n    .totals td:last-child {\n      width: 50%;\n      text-align: right;\n    }\n\n    .manufacturer,\n    .declaration {\n      margin-top: 10px;\n      line-height: 1.45;\n    }\n\n    .label {\n      font-weight: bold;\n    }\n\n    .footer {\n      position: fixed;\n      left: 0;\n      right: 0;\n      bottom: 0;\n      font-size: 10px;\n      line-height: 1.35;\n      text-align: center;\n      color: #333;\n      border-top: 1px solid #ddd;\n      padding-top: 6px;\n      background: #fff;\n    }\n  </style>\n</head>\n\n<body>\n  <h1>COMMERCIAL INVOICE</h1>\n\n  <table class=\"two-column\">\n    <tr>\n      <th>Customer</th>\n      <th>Delivery</th>\n    </tr>\n    <tr>\n      <td>\n        <span class=\"label\">{{customer.name}}</span><br />\n        {{customer.address_line_1}}<br />\n        {{customer.address_line_2}}<br />\n        {{customer.postal_code}} {{customer.city}}<br />\n        {{customer.country}}<br />\n        Phone: {{customer.phone}}<br />\n        Email: {{customer.email}}\n      </td>\n      <td>\n        <span class=\"label\">{{delivery.name}}</span><br />\n        {{delivery.address_line_1}}<br />\n        {{delivery.address_line_2}}<br />\n        {{delivery.postal_code}} {{delivery.city}}<br />\n        {{delivery.country}}<br />\n        Phone: {{delivery.phone}}<br />\n        Email: {{delivery.email}}\n      </td>\n    </tr>\n  </table>\n\n  <table class=\"details\">\n    <tr>\n      <td><span class=\"label\">Invoice Number:</span> {{invoice.number}}</td>\n      <td><span class=\"label\">Invoice Date:</span> {{invoice.date}}</td>\n    </tr>\n    <tr>\n      <td><span class=\"label\">Order Number:</span> {{invoice.order_number}}</td>\n      <td><span class=\"label\">Incoterms:</span> {{shipping.incoterms}}</td>\n    </tr>\n    <tr>\n      <td><span class=\"label\">Payment Terms:</span> {{invoice.payment_terms}}</td>\n      <td><span class=\"label\">Country of Origin:</span> {{shipping.country_of_origin}}</td>\n    </tr>\n    <tr>\n      <td><span class=\"label\">Shipping Method:</span> {{shipping.method}}</td>\n      <td><span class=\"label\">Tracking / AWB / B/L:</span> {{shipping.tracking_reference}}</td>\n    </tr>\n  </table>\n\n  <table class=\"items\">\n    <tr>\n      <th class=\"item-no\">Item</th>\n      <th class=\"description\">Description of Goods</th>\n      <th class=\"hs-code\">HS Code</th>\n      <th class=\"quantity\">Qty</th>\n      <th class=\"money\">Unit Price</th>\n      <th class=\"money\">Total</th>\n    </tr>\n    {{#each items}}\n    <tr>\n      <td class=\"item-no\">{{item_number}}</td>\n      <td class=\"description\">{{description}}</td>\n      <td class=\"hs-code\">{{hs_code}}</td>\n      <td class=\"quantity\">{{quantity}}</td>\n      <td class=\"money\">{{unit_price}}</td>\n      <td class=\"money\">{{line_total}}</td>\n    </tr>\n    {{/each}}\n  </table>\n\n  <table class=\"totals\">\n    <tr>\n      <td>Subtotal:</td>\n      <td>{{totals.subtotal}}</td>\n    </tr>\n    <tr>\n      <td>Freight:</td>\n      <td>{{totals.freight}}</td>\n    </tr>\n    <tr>\n      <td>Total Invoice Value:</td>\n      <td>{{totals.total_invoice_value}}</td>\n    </tr>\n    <tr>\n      <td>Currency:</td>\n      <td>{{totals.currency}}</td>\n    </tr>\n  </table>\n\n  <div class=\"manufacturer\">\n    <strong>Manufacture name and address:</strong><br />\n    {{manufacturer_name_address}}\n  </div>\n\n  <div class=\"declaration\">\n    <strong>Declaration</strong><br />\n    We certify that the information contained in this invoice is true and correct,\n    and that the goods described above are of the stated origin.\n  </div>\n\n  <div class=\"footer\">\n    Cappelen Dimyr AB \u2013 VAT SE559212153601 \u2013 Regementsgatan 8 \u2013 21142 Malm\u00f6 \u2013 Sweden<br />\n    Approved for F-TAX \u2013 EORI: SE55921215360 \u2013 www.cappelendimyr.com\n  </div>\n</body>\n</html>\n";
-
+    const DEFAULT_TEMPLATE = "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\" />\n  <title>Commercial Invoice {{invoice.number}}</title>\n  <style>\n    @page { size: A4; margin: 22mm; }\n\n    body {\n      font-family: Arial, Helvetica, sans-serif;\n      font-size: 11px;\n      color: #111;\n      margin: 0;\n      padding-bottom: 22mm;\n    }\n\n    h1 {\n      text-align: center;\n      font-size: 24px;\n      letter-spacing: 0.5px;\n      margin: 0 0 18px 0;\n    }\n\n    table {\n      width: 100%;\n      border-collapse: collapse;\n      margin-bottom: 14px;\n    }\n\n    th, td {\n      border: 1px solid #555;\n      padding: 7px 8px;\n      vertical-align: top;\n    }\n\n    th {\n      background: #eaeaea;\n      text-align: left;\n      font-weight: bold;\n    }\n\n    .two-column th,\n    .two-column td {\n      width: 50%;\n    }\n\n    .details td {\n      width: 50%;\n      height: 22px;\n    }\n\n    .items th,\n    .items td {\n      text-align: center;\n    }\n\n    .items .description {\n      text-align: left;\n      width: 38%;\n    }\n\n    .items .item-no {\n      width: 8%;\n    }\n\n    .items .hs-code {\n      width: 14%;\n    }\n\n    .items .quantity {\n      width: 10%;\n    }\n\n    .items .money,\n    .money {\n      width: 15%;\n      text-align: right;\n    }\n\n    .totals td:first-child {\n      width: 50%;\n      font-weight: bold;\n    }\n\n    .totals td:last-child {\n      width: 50%;\n      text-align: right;\n    }\n\n    .manufacturer,\n    .declaration {\n      margin-top: 10px;\n      line-height: 1.45;\n    }\n\n    .label {\n      font-weight: bold;\n    }\n\n    .footer {\n      position: fixed;\n      left: 0;\n      right: 0;\n      bottom: 0;\n      font-size: 10px;\n      line-height: 1.35;\n      text-align: center;\n      color: #333;\n      border-top: 1px solid #ddd;\n      padding-top: 6px;\n      background: #fff;\n    }\n  </style>\n</head>\n\n<body>\n  <h1>COMMERCIAL INVOICE</h1>\n\n  <table class=\"two-column\">\n    <tr>\n      <th>Customer</th>\n      <th>Delivery</th>\n    </tr>\n    <tr>\n      <td>\n        <span class=\"label\">{{customer.name}}</span><br />\n        {{customer.address_line_1}}<br />\n        {{customer.address_line_2}}<br />\n        {{customer.postal_code}} {{customer.city}}<br />\n        {{customer.country}}<br />\n        Phone: {{customer.phone}}<br />\n        Email: {{customer.email}}\n      </td>\n\n      <td>\n        <span class=\"label\">{{delivery.name}}</span><br />\n        {{delivery.address_line_1}}<br />\n        {{delivery.address_line_2}}<br />\n        {{delivery.postal_code}} {{delivery.city}}<br />\n        {{delivery.country}}<br />\n        Phone: {{delivery.phone}}<br />\n        Email: {{delivery.email}}\n      </td>\n    </tr>\n  </table>\n\n  <table class=\"details\">\n    <tr>\n      <td><span class=\"label\">Invoice Number:</span> {{invoice.number}}</td>\n      <td><span class=\"label\">Invoice Date:</span> {{invoice.date}}</td>\n    </tr>\n\n    <tr>\n      <td><span class=\"label\">Order Number:</span> {{invoice.order_number}}</td>\n      <td><span class=\"label\">Incoterms:</span> {{shipping.incoterms}}</td>\n    </tr>\n\n    <tr>\n      <td><span class=\"label\">Country of Origin:</span> {{shipping.country_of_origin}}</td>\n      <td><span class=\"label\">Shipping Method:</span> {{shipping.method}}</td>\n    </tr>\n  </table>\n\n  <table class=\"items\">\n    <tr>\n      <th class=\"item-no\">Item</th>\n      <th class=\"description\">Description of Goods</th>\n      <th class=\"hs-code\">HS Code</th>\n      <th class=\"quantity\">Qty</th>\n      <th class=\"money\">Unit Price</th>\n      <th class=\"money\">Total</th>\n    </tr>\n\n    {{#each items}}\n    <tr>\n      <td class=\"item-no\">{{item_number}}</td>\n      <td class=\"description\">{{description}}</td>\n      <td class=\"hs-code\">{{hs_code}}</td>\n      <td class=\"quantity\">{{quantity}}</td>\n      <td class=\"money\">{{unit_price}}</td>\n      <td class=\"money\">{{line_total}}</td>\n    </tr>\n    {{/each}}\n  </table>\n\n  <table class=\"totals\">\n    <tr>\n      <td>Subtotal:</td>\n      <td>{{totals.subtotal}}</td>\n    </tr>\n\n    <tr>\n      <td>Freight:</td>\n      <td>{{totals.freight}}</td>\n    </tr>\n\n    <tr>\n      <td>Total Invoice Value:</td>\n      <td>{{totals.total_invoice_value}}</td>\n    </tr>\n\n    <tr>\n      <td>Currency:</td>\n      <td>{{totals.currency}}</td>\n    </tr>\n  </table>\n\n  <div class=\"manufacturer\">\n    <strong>Manufacture name and address:</strong><br />\n    {{manufacturer_name_address}}\n  </div>\n\n  <div class=\"declaration\">\n    <strong>Declaration</strong><br />\n    Handmade hand-knotted wool rugs made in India from natural wool.<br />\n    No coating, lamination or embroidery. Intended for residential interior use.<br /><br />\n    We certify that the information contained in this invoice is true and correct,\n    and that the goods described above are of the stated origin.\n  </div>\n\n  <div class=\"footer\">\n    Cappelen Dimyr AB \u2013 VAT SE559212153601 \u2013 Regementsgatan 8 \u2013 21142 Malm\u00f6 \u2013 Sweden<br />\n    Approved for F-TAX \u2013 EORI: SE55921215360 \u2013 www.cappelendimyr.com\n  </div>\n</body>\n</html>\n";
     const DEFAULT_JSON = {
       "template": "commercial_invoice",
-      "template_version": "v4",
+      "template_version": "v9",
       "customer": {
             "name": "Customer Name",
             "address_line_1": "Billing Street 1",
@@ -221,14 +89,12 @@
       "invoice": {
             "number": "CI-1001",
             "date": "2026-05-04",
-            "order_number": "ORDER-12345",
-            "payment_terms": "Paid"
+            "order_number": "ORDER-12345"
       },
       "shipping": {
             "incoterms": "DAP Ystad, Sweden",
             "country_of_origin": "India",
-            "method": "Air / Sea / Road",
-            "tracking_reference": "AWB / B/L / Tracking No."
+            "method": "Air / Sea / Road"
       },
       "items": [
             {
@@ -258,7 +124,6 @@
     const status = document.getElementById("status");
 
     let renderedHtml = "";
-
     jsonInput.value = JSON.stringify(DEFAULT_JSON, null, 2);
 
     function setStatus(message, isError = false) {
@@ -268,9 +133,7 @@
 
     function getValue(obj, path) {
       return path.split(".").reduce((current, key) => {
-        if (current && Object.prototype.hasOwnProperty.call(current, key)) {
-          return current[key];
-        }
+        if (current && Object.prototype.hasOwnProperty.call(current, key)) return current[key];
         return "";
       }, obj);
     }
@@ -290,13 +153,10 @@
       output = output.replace(/{{#each\s+([\w.]+)}}([\s\S]*?){{\/each}}/g, (_, arrayPath, block) => {
         const items = getValue(data, arrayPath);
         if (!Array.isArray(items)) return "";
-        return items.map(item => {
-          return block.replace(/{{\s*([\w.]+)\s*}}/g, (_, key) => escapeHtml(getValue(item, key)));
-        }).join("");
+        return items.map(item => block.replace(/{{\s*([\w.]+)\s*}}/g, (_, key) => escapeHtml(getValue(item, key)))).join("");
       });
 
       output = output.replace(/{{\s*([\w.]+)\s*}}/g, (_, key) => escapeHtml(getValue(data, key)));
-
       return output;
     }
 
@@ -351,12 +211,10 @@
 
     printPdfBtn.addEventListener("click", () => {
       if (!renderedHtml) return;
-
       const printWindow = window.open("", "_blank");
       printWindow.document.open();
       printWindow.document.write(renderedHtml);
       printWindow.document.close();
-
       printWindow.onload = () => {
         printWindow.focus();
         printWindow.print();
